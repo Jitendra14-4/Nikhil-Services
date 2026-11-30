@@ -1,0 +1,16 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiries – Admin</title>
+<style>body{font-family:system-ui,sans-serif;margin:20px;background:#0a1630;color:#e8eeff}input,select,button{padding:8px;border-radius:8px;border:1px solid #2e8bff66;background:#14244a;color:inherit}table{border-collapse:collapse;width:100%;margin-top:16px}td,th{border:1px solid #2e8bff44;padding:8px;text-align:left;vertical-align:top;font-size:.9rem}.w{overflow-x:auto}</style></head>
+<body><h1>Customer Enquiries</h1><input id="t" type="password" placeholder="Admin token"> <button id="go">Load</button> <span id="st"></span>
+<div class="w"><table id="tb"></table></div>
+<script>
+const $=id=>document.getElementById(id);
+async function load(){const r=await fetch("/api/enquiries",{headers:{"X-Admin-Token":$("t").value}});const tb=$("tb");tb.textContent="";
+if(!r.ok){$("st").textContent=r.status===401?"Wrong token":r.status===503?"Set ADMIN_TOKEN on the server":"Error "+r.status;return}
+const d=await r.json();$("st").textContent=d.length+" enquiries";
+const h=tb.insertRow();["Date","Name","Phone","Email","Service","Message","Status"].forEach(x=>{const c=document.createElement("th");c.textContent=x;h.appendChild(c)});
+d.forEach(e=>{const row=tb.insertRow();[e.created_at.replace("T"," ").slice(0,16),e.name,e.phone,e.email,e.service,e.message].forEach(v=>row.insertCell().textContent=v);
+const sel=document.createElement("select");["new","contacted","closed"].forEach(s=>sel.add(new Option(s,s)));sel.value=e.status;
+sel.onchange=()=>fetch("/api/enquiries/"+e.id,{method:"PATCH",headers:{"Content-Type":"application/json","X-Admin-Token":$("t").value},body:JSON.stringify({status:sel.value})});
+row.insertCell().appendChild(sel)})}
+$("go").onclick=load;
+</script></body></html>

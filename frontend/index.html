@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>N.M. Infotech – Computer &amp; Laptop Services, Bhubaneswar</title>
+    <meta name="description"
+        content="Computer repair, laptop solutions, hardware upgrades and technical support in Bhubaneswar by Nikhil Mohan Muduli.">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            --bg: #050a18;
+            --bg2: #0a1630;
+            --tx: #e8eeff;
+            --mu: #9fb0d6;
+            --ac: #2e8bff;
+            --ac2: #00e0ff;
+            --gl: rgba(255, 255, 255, .06);
+            --bd: rgba(80, 150, 255, .28);
+            color-scheme: dark
+        }
+
+        @media (prefers-color-scheme:light) {
+            :root:not([data-theme="dark"]) {
+                --bg: #f2f6ff;
+                --bg2: #e0eaff;
+                --tx: #0b1530;
+                --mu: #40507a;
+                --gl: rgba(255, 255, 255, .7);
+                --bd: rgba(30, 90, 200, .25);
+                color-scheme: light
+            }
+        }
+
+        :root[data-theme="light"] {
+            --bg: #f2f6ff;
+            --bg2: #e0eaff;
+            --tx: #0b1530;
+            --mu: #40507a;
+            --gl: rgba(255, 255, 255, .7);
+            --bd: rgba(30, 90, 200, .25);
+            color-scheme: light
+        }
+
+        :root[data-theme="dark"] {
+            --bg: #050a18;
+            --bg2: #0a1630;
+            --tx: #e8eeff;
+            --mu: #9fb0d6;
+            --gl: rgba(255, 255, 255, .06);
+            --bd: rgba(80, 150, 255, .28);
+            color-scheme: dark
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(70px + env(safe-area-inset-top, 0px));
+            height: 100%
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--tx);
+            font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0 0 auto;
+            height: env(safe-area-inset-top, 0px);
+            z-index: 60;
+            background: var(--bg)
+        }
+
+        .bgfx {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--ac) 28%, transparent), transparent 45%), radial-gradient(circle at 85% 70%, color-mix(in srgb, var(--ac2) 20%, transparent), transparent 45%), linear-gradient(160deg, var(--bg), var(--bg2));
+            background-size: 140% 140%;
+            animation: bg 18s ease infinite alternate
+        }
+
+        @keyframes bg {
+            to {
+                background-position: 100% 100%
+            }
+        }
+
+        nav {
+            position: fixed;
+            top: env(safe-area-inset-top, 0px);
+            left: 0;
+            right: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 5%;
+            background: var(--gl);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--bd)
+        }
+
+        nav b {
+            font-size: 1.1rem;
+            background: linear-gradient(90deg, var(--ac), var(--ac2));
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-right: auto
+        }
+
+        nav a {
+            color: var(--tx);
+            text-decoration: none;
+            font-size: .92rem;
+            opacity: .85
+        }
+
+        nav a:hover {
+            color: var(--ac2)
+        }
+
+        .links {
+            display: flex;
+            gap: 18px
+        }
+
+        button,
+        .btn {
+            font: inherit;
+            cursor: pointer
+        }
+
+        .ic {
+            background: var(--gl);
+            border: 1px solid var(--bd);
+            color: var(--tx);
+            border-radius: 10px;
+            padding: 6px 10px
+        }
+
+        #bur {
+            display: none
+        }
+
+        @media(max-width:800px) {
+            #bur {
+                display: block
+            }
+
+            .links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                background: var(--bg2);
+                padding: 16px 5%;
+                border-bottom: 1px solid var(--bd)
+            }
+
+            .links.open {
+                display: flex
+            }
+        }
+
+        section {
+            padding: 90px 5% 40px;
+            max-width: 1150px;
+            margin: auto
+        }
+
+        h2 {
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            margin: 0 0 8px
+        }
+
+        h2 span {
+            color: var(--ac2)
+        }
+
+        .sub {
+            color: var(--mu);
+            margin: 0 0 28px
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 20px;
+            align-items: center;
+            padding-top: 110px
+        }
+
+        @media(max-width:800px) {
+            .hero {
+                grid-template-columns: 1fr
+            }
+        }
+
+        h1 {
+            font-size: clamp(2rem, 5.5vw, 3.6rem);
+            line-height: 1.1;
+            margin: 10px 0
+        }
+
+        h1 em {
+            font-style: normal;
+            background: linear-gradient(90deg, var(--ac), var(--ac2));
+            -webkit-background-clip: text;
+            color: transparent
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: 1px solid var(--ac);
+            color: var(--tx);
+            text-decoration: none;
+            margin: 6px 8px 6px 0;
+            background: var(--gl);
+            transition: .3s
+        }
+
+        .btn.p {
+            background: linear-gradient(90deg, var(--ac), var(--ac2));
+            color: #021;
+            border: 0;
+            font-weight: 600;
+            box-shadow: 0 0 18px color-mix(in srgb, var(--ac) 60%, transparent);
+            animation: glow 2.4s infinite alternate
+        }
+
+        @keyframes glow {
+            to {
+                box-shadow: 0 0 38px color-mix(in srgb, var(--ac2) 85%, transparent)
+            }
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 24px color-mix(in srgb, var(--ac) 70%, transparent)
+        }
+
+        nav {
+            box-shadow: 0 2px 26px -6px var(--ac)
+        }
+
+        .card {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 14px -6px var(--ac)
+        }
+
+        .card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ac2) 30%, transparent), transparent 70%);
+            opacity: 0;
+            transition: .3s;
+            pointer-events: none
+        }
+
+        .card:hover::after {
+            opacity: 1
+        }
+
+        #wa {
+            animation: glow 2.4s infinite alternate
+        }
+
+        #cv3d {
+            width: 100%;
+            height: 420px;
+            border-radius: 20px;
+            border: 1px solid var(--bd);
+            background: var(--gl)
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 16px
+        }
+
+        .card {
+            background: var(--gl);
+            border: 1px solid var(--bd);
+            border-radius: 18px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: .3s
+        }
+
+        .card:hover {
+            transform: translateY(-6px) rotateX(3deg);
+            border-color: var(--ac2);
+            box-shadow: 0 10px 34px -4px var(--ac)
+        }
+
+        .card .e {
+            font-size: 2rem;
+            display: inline-block;
+            animation: fl 3s ease-in-out infinite
+        }
+
+        @keyframes fl {
+            50% {
+                transform: translateY(-6px)
+            }
+        }
+
+        .card h3 {
+            margin: 8px 0 4px;
+            font-size: 1.05rem
+        }
+
+        .card p {
+            color: var(--mu);
+            font-size: .9rem;
+            margin: 0 0 10px
+        }
+
+        .card button {
+            background: none;
+            border: 0;
+            color: var(--ac2);
+            padding: 0
+        }
+
+        .rv {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: .7s
+        }
+
+        .rv.in {
+            opacity: 1;
+            transform: none
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--bd);
+            background: var(--gl);
+            color: var(--tx);
+            font: inherit;
+            margin: 4px 0
+        }
+
+        option {
+            color: #000
+        }
+
+        .err {
+            color: #ff6b7a;
+            font-size: .82rem;
+            min-height: 1em
+        }
+
+        .acts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px
+        }
+
+        .btn.big {
+            flex: 1 1 210px;
+            text-align: center;
+            padding: 17px 22px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 0;
+            border-radius: 14px
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        @media(max-width:600px) {
+            .row {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .tl {
+            border-left: 2px solid var(--ac);
+            padding-left: 16px;
+            margin: 0 0 16px
+        }
+
+        .tag {
+            display: inline-block;
+            border: 1px solid var(--bd);
+            border-radius: 20px;
+            padding: 3px 12px;
+            margin: 3px;
+            font-size: .85rem
+        }
+
+        .stat b {
+            font-size: 2rem;
+            color: var(--ac2);
+            display: block
+        }
+
+        details {
+            background: var(--gl);
+            border: 1px solid var(--bd);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin: 8px 0
+        }
+
+        summary {
+            cursor: pointer
+        }
+
+        .pill {
+            font-size: .75rem;
+            color: #ffd166;
+            border: 1px dashed #ffd166;
+            border-radius: 8px;
+            padding: 1px 8px
+        }
+
+        #wa {
+            position: fixed;
+            right: 18px;
+            bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+            z-index: 55;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: #25d366;
+            display: grid;
+            place-items: center;
+            font-size: 1.7rem;
+            text-decoration: none;
+            box-shadow: 0 0 20px rgba(37, 211, 102, .7)
+        }
+
+        #up {
+            position: fixed;
+            right: 24px;
+            bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+            z-index: 55;
+            display: none
+        }
+
+        footer {
+            text-align: center;
+            color: var(--mu);
+            padding: 40px 5%;
+            font-size: .85rem
+        }
+
+        #cur {
+            position: fixed;
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--ac2);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 70;
+            transform: translate(-50%, -50%);
+            display: none;
+            transition: width .2s, height .2s
+        }
+
+        #load {
+            position: fixed;
+            inset: 0;
+            z-index: 99;
+            background: var(--bg);
+            display: grid;
+            place-items: center;
+            transition: opacity .6s
+        }
+
+        #load i {
+            width: 46px;
+            height: 46px;
+            border: 4px solid var(--bd);
+            border-top-color: var(--ac2);
+            border-radius: 50%;
+            animation: sp 1s linear infinite
+        }
+
+        @keyframes sp {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            * {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="load"><i></i></div>
+    <div class="bgfx"></div>
+    <div id="cur"></div>
+    <nav><b>💻 N.M. Infotech</b>
+        <div class="links" id="lk"><a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a
+                href="#portfolio">Portfolio</a><a href="#resume">Resume</a><a href="#contact">Contact</a></div>
+        <button class="ic" id="rgb" aria-label="Toggle color-shifting lights"
+            title="RGB lights on/off">🌈</button><button class="ic" id="th" aria-label="Toggle theme">🌓</button><button
+            class="ic" id="bur" aria-label="Menu">☰</button>
+    </nav>
+
+    <section class="hero" id="home">
+        <div>
+            <span class="tag">Bhubaneswar, Odisha</span>
+            <h1><em>Professional</em> Computer &amp; Laptop Services</h1>
+            <p class="sub">Reliable Computer Repair, Laptop Solutions, Hardware Upgrades &amp; Technical Support.</p>
+            <p>I’m Nikhil Mohan Muduli, a software and hardware technician with hands-on experience at computer service
+                companies in Bhubaneswar, trained in PGDCA and Tally.</p>
+            <a class="btn p" href="#services">Explore My Services</a><a class="btn" href="#contact">Contact Me</a><a
+                class="btn" href="#resume">Download My Resume</a>
+        </div><canvas id="cv3d" aria-label="3D laptop and components"></canvas>
+    </section>
+
+    <section id="about">
+        <h2>About <span>Me</span></h2>
+        <p class="sub">Technician · Bhubaneswar</p>
+        <div class="grid">
+            <div class="card rv">
+                <h3>Profile</h3>
+                <p>Software and hardware technician with experience across three Bhubaneswar computer service firms. My
+                    goal is to provide reliable, professional technical service.</p>
+                <p class="pill">Add profile photo here</p>
+            </div>
+            <div class="card rv">
+                <h3>Education</h3>
+                <p>10th – BSE Odisha (2019)<br>+2 – S J S V, Puri (2021)<br>+3 – S J S V, Puri (2024)<br>PGDCA · Tally ·
+                    Internet</p>
+            </div>
+            <div class="card rv">
+                <h3>Experience</h3>
+                <div class="stat"><b data-n="3">0</b>workplaces</div>
+                <p>1 year + 6 months + current role</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>My <span>Services</span></h2>
+        <p class="sub">Search the list below.</p>
+        <input id="q" placeholder="Search services (e.g. RAM, Wi-Fi, Windows)…" aria-label="Search services">
+        <div class="grid" id="sg" style="margin-top:14px"></div>
+    </section>
+
+    <section id="skills">
+        <h2>Technical <span>Skills</span></h2>
+        <p class="sub">Only what appears on my CV.</p>
+        <div class="card rv"><span class="tag">Computer Hardware</span><span class="tag">Software
+                Installation</span><span class="tag">Technical Support (Software &amp; Hardware)</span><span
+                class="tag">PGDCA</span><span class="tag">Tally</span><span class="tag">Internet</span>
+            <p class="sub" style="margin:10px 0 0">Languages: Odia, English, Hindi</p>
+        </div>
+    </section>
+
+    <section id="portfolio">
+        <h2>Portfolio / <span>Projects</span></h2>
+        <p class="sub">Project cards will appear here once you provide real projects and links.</p>
+        <div class="grid">
+            <div class="card"><span class="pill">Placeholder</span>
+                <h3>Computer &amp; Hardware Solutions</h3>
+                <p>Add repair/assembly case photos.</p>
+            </div>
+            <div class="card"><span class="pill">Placeholder</span>
+                <h3>Web / Python / Automation</h3>
+                <p>Add projects with GitHub or demo links.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="resume">
+        <h2>My <span>Resume</span></h2>
+        <p class="sub">Details below come from my uploaded CV.</p>
+        <div class="card">
+            <h3>Nikhil Mohan Muduli</h3>
+            <p>📞 7894612150 · ✉️ nikhilmohanmuduli@gmail.com</p>
+            <p><b>Career objective:</b> To work in a good organization to serve my Company by utilizing my skills and
+                Intelligence to develop my Company.</p>
+            <p><b>Abilities:</b> Can work efficiently, dynamically, productively and able to evaluate quickly.</p>
+            <div class="tl"><b>Work experience</b><br>Purusottam Computer, Bhubaneswar – Technician (software &amp;
+                hardware), 1 year<br>Spectrum Technology, Bhubaneswar – Technician (software &amp; hardware), 6
+                months<br>Cyberian Informatics, Bhubaneswar – Technician (software &amp; hardware), current</div>
+            <div class="tl"><b>Education</b><br>10th, BSE Odisha, 2019 · +2, S J S V Puri, 2021 · +3, S J S V Puri, 2024
+            </div>
+            <div class="tl"><b>Computer skills</b><br>PGDCA, Tally, Internet</div>
+            <a class="btn p" href="resume.pdf" target="_blank" rel="noopener">View Resume</a><a class="btn"
+                href="resume.pdf" download>Download Resume PDF</a><button class="btn" onclick="window.print()">Print /
+                Save as PDF</button>
+            <p class="sub" style="margin-top:8px">Place your CV as <code>resume.pdf</code> beside this page for the
+                buttons to work.</p>
+        </div>
+    </section>
+
+    <section id="faq">
+        <h2><span>FAQ</span> &amp; Testimonials</h2>
+        <details>
+            <summary>Do you offer home service?</summary>Please contact me to confirm availability in your area.
+        </details>
+        <details>
+            <summary>Can you upgrade RAM or SSD in my laptop?</summary>Yes, hardware upgrades are part of my services;
+            compatibility is checked first.
+        </details>
+        <div class="card" style="margin-top:12px"><span class="pill">Sample placeholder</span>
+            <p>“Customer testimonials will appear here once real reviews are collected.”</p>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact <span>Me</span></h2>
+        <p class="sub">Send an enquiry (saved to my database), or reach me on WhatsApp, email or phone.</p>
+        <form class="card" id="f" novalidate>
+            <div class="row">
+                <div><input id="n" placeholder="Full Name">
+                    <div class="err"></div>
+                </div>
+                <div><input id="e" type="email" placeholder="Email Address">
+                    <div class="err"></div>
+                </div>
+            </div>
+            <div class="row">
+                <div><input id="p" placeholder="Phone Number">
+                    <div class="err"></div>
+                </div>
+                <div><select id="s">
+                        <option value="">Service Required</option>
+                    </select>
+                    <div class="err"></div>
+                </div>
+            </div>
+            <input id="hp" tabindex="-1" autocomplete="off" aria-hidden="true"
+                style="position:absolute;left:-9999px"><textarea id="m" rows="4" placeholder="Message"></textarea>
+            <div class="err"></div>
+            <div class="acts"><button class="btn p big" type="submit" data-m="api">📨 Send Enquiry</button><button
+                    class="btn big" type="submit" data-m="wa">💬 Send on WhatsApp</button><button class="btn big"
+                    type="submit" data-m="mail">✉️ Send by Email</button></div>
+            <div class="acts"><a class="btn big" id="wa2" target="_blank" rel="noopener">💬 Chat on WhatsApp</a><a
+                    class="btn big" href="tel:+917894612150">📞 Call Now</a><a class="btn big"
+                    href="mailto:nikhilmohanmuduli@gmail.com">✉️ Email Me</a></div>
+            <p id="fs" class="sub"></p>
+        </form>
+        <div class="card" style="margin-top:12px">
+            <h3>📍 Visit / Location</h3>
+            <p>7RVH+W7C, Acharya Vihar, Bhubaneswar, Odisha 751013</p>
+            <div class="acts"><a class="btn p big" href="https://share.google/Zsn0szp9v6ruwc9dP" target="_blank"
+                    rel="noopener">🗺️ Open in Google Maps</a><a class="btn big"
+                    href="https://www.google.com/maps/search/?api=1&query=7RVH%2BW7C%20Acharya%20Vihar%20Bhubaneswar%20Odisha%20751013"
+                    target="_blank" rel="noopener">🧭 Get Directions</a></div>
+        </div>
+    </section>
+
+    <footer>© <span id="yr"></span> N.M. Infotech · Bhubaneswar, Odisha<br>Social links: add when available.</footer>
+    <a id="wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a><button class="btn" id="up"
+        onclick="scrollTo({top:0})">↑</button>
+
+    <script>
+        const WA = "917894612150"; // from CV – confirm this is your WhatsApp number
+        const S = [["🖥️", "Desktop Computer Repair", "Diagnosis and repair of desktop faults."], ["💻", "Laptop Repair & Maintenance", "Laptop servicing, cleaning and repair."], ["🧩", "CPU Assembly & Custom PC Building", "Build a PC to your needs."], ["🔧", "Computer Hardware Installation", "Install and set up components."], ["🧠", "RAM Upgrade", "Boost speed with more memory."], ["💾", "SSD & HDD Installation", "Faster storage, clean installs."], ["🪟", "Windows Installation & Activation Assistance", "OS setup and activation help."], ["📦", "Software Installation & Configuration", "Apps installed and configured."], ["🔌", "Driver Installation & Updates", "Correct drivers for every device."], ["🛡️", "Virus & Malware Troubleshooting", "Find and remove threats."], ["🧹", "Computer Formatting & Optimization", "Fresh start, cleaner system."], ["🗄️", "Data Backup & Recovery Assistance", "Protect and retrieve your files."], ["🖨️", "Printer Installation & Configuration", "Printer setup made easy."], ["📶", "Network & Wi-Fi Troubleshooting", "Fix connectivity problems."], ["⚡", "Computer Performance Optimization", "Make slow systems faster."], ["📹", "CCTV Camera Installation & Setup", "Security camera installation, DVR/NVR setup and mobile viewing."], ["🎥", "CCTV Repair & Maintenance", "Camera, DVR/NVR and cabling fault finding and repair."], ["🛠️", "General Technical Support", "Help for everyday tech issues."]];
+        const sg = document.getElementById("sg"), sel = document.getElementById("s");
+        function render(t = "") {sg.innerHTML = S.filter(x => (x[1] + x[2]).toLowerCase().includes(t.toLowerCase())).map(x => `<div class="card rv in"><span class="e">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><button data-s="${x[1]}">Learn More →</button></div>`).join("") || "<p class='sub'>No matching service.</p>"}
+        render(); S.forEach(x => sel.add(new Option(x[1], x[1])));
+        document.getElementById("q").oninput = e => render(e.target.value);
+        sg.onclick = e => {const s = e.target.dataset.s; if (s) {sel.value = s; location.hash = "#contact"} };
+        const waMsg = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello, I am interested in your computer and laptop services. Please share more details.");
+        wa.href = waMsg; wa2.href = waMsg; yr.textContent = new Date().getFullYear();
+        th.onclick = () => {const r = document.documentElement, d = getComputedStyle(r).colorScheme === "dark"; r.dataset.theme = d ? "light" : "dark"};
+        bur.onclick = () => lk.classList.toggle("open"); lk.onclick = () => lk.classList.remove("open");
+        const io = new IntersectionObserver(es => es.forEach(x => {if (x.isIntersecting) {x.target.classList.add("in"); const n = x.target.querySelector("[data-n]"); if (n && !n.d) {n.d = 1; let i = 0, t = +n.dataset.n; const h = setInterval(() => {n.textContent = ++i; if (i >= t) clearInterval(h)}, 300)} } }), {threshold: .15});
+        document.querySelectorAll(".rv").forEach(x => io.observe(x));
+        onscroll = () => up.style.display = scrollY > 500 ? "block" : "none";
+        f.onsubmit = ev => {
+            ev.preventDefault(); const E = [...f.querySelectorAll(".err")]; E.forEach(x => x.textContent = ""); let ok = 1;
+            const chk = (i, c, msg) => {if (!c) {E[i].textContent = msg; ok = 0} };
+            chk(0, n.value.trim().length > 1, "Enter your name"); chk(1, /^\S+@\S+\.\S+$/.test(e.value), "Enter a valid email"); chk(2, /^[+\d][\d\s-]{8,14}$/.test(p.value.trim()), "Enter a valid phone number"); chk(3, s.value, "Choose a service"); chk(4, m.value.trim().length >= 10, "Message needs at least 10 characters");
+            if (!ok) return; const body = `Name: ${n.value}\nEmail: ${e.value}\nPhone: ${p.value}\nService: ${s.value}\n\n${m.value}`;
+            const md = ev.submitter && ev.submitter.dataset.m; if (md === "api") {fs.textContent = "Sending…"; fetch("/api/contact", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({name: n.value, email: e.value, phone: p.value, service: s.value, message: m.value, website: hp.value})}).then(r => r.json().then(j => {if (r.ok) {fs.textContent = "✅ " + j.message; f.reset()} else fs.textContent = "❌ " + (j.error || "Could not send.")})).catch(() => {fs.textContent = "❌ Server not reachable. Please use WhatsApp, call or email instead."}); return }
+            if (md === "mail") {fs.textContent = "Your email app should open. Press Send there to deliver it."; location.href = "mailto:nikhilmohanmuduli@gmail.com?subject=" + encodeURIComponent("Service enquiry: " + s.value) + "&body=" + encodeURIComponent(body)}
+            else {fs.textContent = "WhatsApp should open with your enquiry filled in. Press Send there to deliver it."; window.open("https://wa.me/" + WA + "?text=" + encodeURIComponent("Hello, I am interested in your computer and laptop services.\n" + body), "_blank")}
+        };
+        if (matchMedia("(pointer:fine)").matches) {cur.style.display = "block"; onmousemove = e => {cur.style.left = e.clientX + "px"; cur.style.top = e.clientY + "px"}}
+        // RGB lighting: slowly cycling accent colors
+        let hue = 210, run = !matchMedia("(prefers-reduced-motion:reduce)").matches;
+        rgb.onclick = () => {run = !run};
+        setInterval(() => {if (!run) return; hue = (hue + 1) % 360; const r = document.documentElement.style; r.setProperty("--ac", "hsl(" + hue + " 100% 60%)"); r.setProperty("--ac2", "hsl(" + ((hue + 60) % 360) + " 100% 60%)"); r.setProperty("--bd", "hsl(" + hue + " 100% 60% / .35)")}, 60);
+        addEventListener("pointermove", e => {const c = e.target.closest && e.target.closest(".card"); if (c) {const b = c.getBoundingClientRect(); c.style.setProperty("--mx", e.clientX - b.left + "px"); c.style.setProperty("--my", e.clientY - b.top + "px")} });
+        // 3D scene
+        let mx = 0, my = 0; onmousemove = (o => e => {o && o(e); mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5})(onmousemove);
+        try {
+            const c = document.getElementById("cv3d"), R = new THREE.WebGLRenderer({canvas: c, alpha: true, antialias: true}); R.setPixelRatio(Math.min(devicePixelRatio, 2));
+            const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100); cam.position.set(0, 2, 7);
+            sc.add(new THREE.AmbientLight(0x6688ff, .8)); const pl = new THREE.PointLight(0x00e0ff, 1.4); pl.position.set(3, 4, 5); sc.add(pl);
+            const M = (c, e) => new THREE.MeshStandardMaterial({color: c, metalness: .6, roughness: .35, emissive: e || 0});
+            const L = new THREE.Group(); const base = new THREE.Mesh(new THREE.BoxGeometry(3, .15, 2), M(0x1a2a55)); L.add(base);
+            const hinge = new THREE.Group(); hinge.position.set(0, .08, -1); const lid = new THREE.Mesh(new THREE.BoxGeometry(3, 2, .08), M(0x142244)); lid.position.y = 1; hinge.add(lid);
+            const scr = new THREE.Mesh(new THREE.PlaneGeometry(2.8, 1.8), new THREE.MeshBasicMaterial({color: 0x2e8bff})); scr.position.set(0, 1, .05); hinge.add(scr); L.add(hinge); sc.add(L);
+            const F = [];[[0x00e0ff, .5, .3, .12], [0x2e8bff, .9, .15, .5], [0x9b5cff, .6, .6, .06]].forEach((d, i) => {const m = new THREE.Mesh(new THREE.BoxGeometry(d[1], d[2], d[3]), M(d[0], d[0])); m.position.set(i * 2.4 - 2.4, 2.2 + i % 2, -1 + i); F.push(m); sc.add(m)});
+            const pg = new THREE.BufferGeometry(), N = 300, pa = new Float32Array(N * 3).map(() => (Math.random() - .5) * 14); pg.setAttribute("position", new THREE.BufferAttribute(pa, 3));
+            const pts = new THREE.Points(pg, new THREE.PointsMaterial({color: 0x66ccff, size: .04})); sc.add(pts);
+            function rs() {const w = c.clientWidth, h = c.clientHeight; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix()} rs(); addEventListener("resize", rs);
+            let t = 0, vis = true; new IntersectionObserver(x => vis = x[0].isIntersecting).observe(c);
+            (function a() {
+                requestAnimationFrame(a); if (!vis) return; t += .016; pl.color.setHSL(hue / 360, 1, .6); scr.material.color.setHSL(hue / 360, 1, .55); pts.material.color.setHSL(((hue + 60) % 360) / 360, 1, .7); F.forEach((m, i) => m.material.emissive.setHSL(((hue + i * 60) % 360) / 360, 1, .4)); hinge.rotation.x = -.2 - (Math.sin(t * .8) * .5 + .5) * 1.2;
+                L.rotation.y = mx * 1.2 + Math.sin(t * .3) * .3; L.rotation.x = my * .4; F.forEach((m, i) => {m.rotation.x = t * (.5 + i * .2); m.rotation.y = t * .7; m.position.y = 2.4 + Math.sin(t + i) * .3}); pts.rotation.y = t * .03; R.render(sc, cam)
+            })()
+        } catch (x) {document.getElementById("cv3d").outerHTML = "<div class='card'>3D view not supported on this device.</div>"}
+        addEventListener("load", () => {load.style.opacity = 0; setTimeout(() => load.remove(), 600)});
+    </script>
+</body>
+
+</html>
